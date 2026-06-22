@@ -1,0 +1,25 @@
+REM ============================================================
+REM  Flipper Zero BadUSB - Screen-capture exposure assessment
+REM  TARGET: the tester's own Windows workstation.
+REM  Opens PowerShell and runs the LOCAL FLAG_SECURE scanner
+REM  (via Git Bash / WSL bash) against a connected, AUTHORIZED
+REM  test device.
+REM
+REM  AUTHORIZED USE ONLY. Only plug this into a machine you own
+REM  or are explicitly permitted to test. It runs a defensive
+REM  scan and writes results locally; it exfiltrates nothing.
+REM ============================================================
+ID 1234:5678 Flipper Assessment
+DUCKY_LANG us
+
+REM Open Run dialog -> PowerShell
+DELAY 800
+GUI r
+DELAY 700
+STRING powershell
+ENTER
+DELAY 2500
+
+REM Invoke the runner via WSL bash (swap for Git Bash if preferred).
+STRING wsl bash -lc 'TOOLKIT_DIR="$HOME/mobile-screencap-assessment" bash "$HOME/mobile-screencap-assessment/flipper/run_assessment.sh" check'
+ENTER

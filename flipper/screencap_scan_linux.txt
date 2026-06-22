@@ -1,0 +1,24 @@
+REM ============================================================
+REM  Flipper Zero BadUSB - Screen-capture exposure assessment
+REM  TARGET: the tester's own Linux workstation (GNOME-style).
+REM  Opens a terminal and runs the LOCAL FLAG_SECURE scanner
+REM  against a connected, AUTHORIZED test device.
+REM
+REM  AUTHORIZED USE ONLY. Only plug this into a machine you own
+REM  or are explicitly permitted to test. It runs a defensive
+REM  scan and writes results locally; it exfiltrates nothing.
+REM
+REM  Adjust DELAY values and the terminal hotkey for your distro.
+REM ============================================================
+ID 1234:5678 Flipper Assessment
+DUCKY_LANG us
+
+REM Open a terminal (works on many GNOME-based distros)
+DELAY 800
+CTRL-ALT t
+DELAY 2500
+
+REM Run the assessment runner from the toolkit checkout.
+REM Change TOOLKIT_DIR if your repo lives elsewhere.
+STRING TOOLKIT_DIR="$HOME/mobile-screencap-assessment" bash "$HOME/mobile-screencap-assessment/flipper/run_assessment.sh" check
+ENTER
