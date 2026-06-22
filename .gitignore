@@ -1,0 +1,11 @@
+# scan output (may contain screenshots / evidence)
+scan-output/
+*.png
+
+# demo-app build artifacts
+demo-app/build/
+demo-app/debug.keystore
+*.apk
+
+# misc
+.DS_Store
